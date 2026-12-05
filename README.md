@@ -1,5 +1,7 @@
 # state-machine-trainer-js
 
+[![ci](https://github.com/andrew-myers-collab/state-machine-trainer-js/actions/workflows/ci.yml/badge.svg)](https://github.com/andrew-myers-collab/state-machine-trainer-js/actions/workflows/ci.yml)
+
 Hand-written state machines for small controllers often have states that nothing can reach, two transitions that fight over one event, and a diagram that no longer matches the code. This tool reads one JSON state machine definition, checks it, draws it as a Mermaid diagram, generates Arduino code from the same file, and runs event scripts in a simulator that prints a trace and coverage. This is a JavaScript port (Node 22, no dependencies) of `state-machine-trainer`, a Python tool. It has the same rules, rule IDs, rounding, and exit codes. It gives the same output on the same data, so a reader can compare the two implementations.
 
 ## Quick start
