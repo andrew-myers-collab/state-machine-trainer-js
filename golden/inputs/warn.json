@@ -1,0 +1,21 @@
+{
+  "name": "warn_demo",
+  "initial": "IDLE",
+  "vars": {"armed": false, "spare": true},
+  "events": ["GO", "STOP", "NEVER"],
+  "states": [
+    {"name": "IDLE", "entry": ["set:armed", "beep"]},
+    {"name": "RUN", "exit": ["clear:armed"]},
+    {"name": "LOST"},
+    {"name": "DONE", "final": true}
+  ],
+  "transitions": [
+    {"from": "IDLE", "event": "GO", "guard": "armed", "to": "RUN"},
+    {"from": "IDLE", "event": "GO", "guard": "!armed", "to": "RUN"},
+    {"from": "IDLE", "event": "GO", "guard": "spare", "actions": ["beep"]},
+    {"from": "RUN", "event": "STOP", "to": "DONE"},
+    {"from": "RUN", "event": "STOP", "guard": "armed", "to": "IDLE"},
+    {"from": "RUN", "event": "GO"},
+    {"from": "DONE", "event": "GO", "to": "IDLE"}
+  ]
+}

@@ -1,0 +1,44 @@
+{
+  "check": {
+    "findings": [
+      {
+        "id": "SMT002",
+        "severity": "error",
+        "message": "transition T3: to GHOST is not a state"
+      },
+      {
+        "id": "SMT006",
+        "severity": "error",
+        "message": "transitions T1 and T2: same trigger and same guard from RED"
+      },
+      {
+        "id": "SMT010",
+        "severity": "warning",
+        "message": "state ORPHAN: no path from initial state RED"
+      },
+      {
+        "id": "SMT011",
+        "severity": "warning",
+        "message": "state STUCK: no outgoing external transition"
+      },
+      {
+        "id": "SMT013",
+        "severity": "warning",
+        "message": "event UNUSED_EV is declared but no transition uses it"
+      },
+      {
+        "id": "SMT015",
+        "severity": "error",
+        "message": "transition T4: after_ms must be an integer above 0"
+      },
+      {
+        "id": "SMT016",
+        "severity": "error",
+        "message": "state name '2FAST' does not match the identifier pattern"
+      }
+    ],
+    "errors": 4,
+    "warnings": 3,
+    "info": 0
+  }
+}

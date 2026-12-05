@@ -1,0 +1,6 @@
+# One wrong expect, one unknown event, one bad line.
+expect RED
+tick 4000
+expect RED
+event NOPE
+jump 5

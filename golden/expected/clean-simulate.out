@@ -1,0 +1,15 @@
+check: errors 0  warnings 0  info 0
+t=     0  RED  (initial)
+t=  4000  RED -> GREEN        T1  after 4000 ms
+t=  5000  GREEN (internal)    T6  PED_BUTTON
+t=  9000  GREEN -> YELLOW     T5  after 5000 ms
+t= 11000  YELLOW -> RED       T8  after 2000 ms
+t= 15000  RED -> WALK         T2  after 4000 ms
+t= 21000  WALK -> RED         T11  after 6000 ms
+t= 21000  RED -> FAULT_FLASH  T4  FAULT
+t= 21000  FAULT_FLASH -> RED  T13  RESET
+expect: 8/8 pass
+states 5/6 83.3%
+transitions 8/14 57.1%
+never fired: T3, T7, T9, T10, T12, T14
+never visited: OFF

@@ -1,0 +1,25 @@
+SMT007 warning  transitions A1 and A2: same trigger from S, guards can overlap
+SMT012 warning  state Q: final state has outgoing transitions
+check: errors 0  warnings 2  info 0
+t=     0  S  (initial)
+t=     0  S -> S              A4  PING
+t=    99  S (internal)        A5  NEXT
+t=    99  S (internal)        A5  NEXT
+t=   100  S -> P              A1  after 100 ms
+t=   110  P -> S              A6  after 10 ms
+t=   160  S (internal)        A3  after 50 ms
+t=   209  S -> S              A4  PING
+t=   209  S  (ignored)  NEXT
+t=   259  S (internal)        A3  after 50 ms
+t=   309  S -> P              A1  after 100 ms
+t=   319  P -> S              A6  after 10 ms
+t=   319  S -> S              A4  PING
+SIM001 error    line 13: expect P, actual S
+SIM002 info     line 15: event NEXT ignored in state S
+SIM001 error    line 20: expect Q, actual S
+SIM001 error    line 23: expect ISLAND, actual S
+expect: 2/5 pass
+states 2/4 50.0%
+transitions 5/9 55.6%
+never fired: A2, A7, A8, A9
+never visited: Q, ISLAND

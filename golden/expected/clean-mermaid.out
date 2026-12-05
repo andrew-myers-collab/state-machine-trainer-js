@@ -1,0 +1,23 @@
+stateDiagram-v2
+    [*] --> RED
+    RED --> GREEN : after 4000 ms [!ped_waiting]
+    RED --> WALK : after 4000 ms [ped_waiting] / clear:ped_waiting
+    RED --> FAULT_FLASH : FAULT
+    GREEN --> YELLOW : after 5000 ms
+    GREEN --> FAULT_FLASH : FAULT
+    YELLOW --> RED : after 2000 ms
+    YELLOW --> FAULT_FLASH : FAULT
+    WALK --> RED : after 6000 ms
+    WALK --> FAULT_FLASH : FAULT
+    FAULT_FLASH --> RED : RESET
+    FAULT_FLASH --> OFF : POWER_OFF
+    note right of RED
+        T3: PED_BUTTON / set:ped_waiting
+    end note
+    note right of GREEN
+        T6: PED_BUTTON / set:ped_waiting
+    end note
+    note right of YELLOW
+        T9: PED_BUTTON / set:ped_waiting
+    end note
+    OFF --> [*]

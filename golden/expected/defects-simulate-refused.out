@@ -1,0 +1,8 @@
+SMT002 error    transition T3: to GHOST is not a state
+SMT006 error    transitions T1 and T2: same trigger and same guard from RED
+SMT010 warning  state ORPHAN: no path from initial state RED
+SMT011 warning  state STUCK: no outgoing external transition
+SMT013 warning  event UNUSED_EV is declared but no transition uses it
+SMT015 error    transition T4: after_ms must be an integer above 0
+SMT016 error    state name '2FAST' does not match the identifier pattern
+check: errors 4  warnings 3  info 0

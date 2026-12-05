@@ -1,0 +1,9 @@
+tick 100
+expect Q
+event PING
+tick 5
+expect ISLAND
+event NEXT
+expect S
+tick 1000
+expect Q

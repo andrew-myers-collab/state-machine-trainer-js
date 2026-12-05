@@ -1,0 +1,75 @@
+{
+  "name": "demo_bad",
+  "initial": "RED",
+  "vars": {},
+  "events": [
+    "GO",
+    "HURRY",
+    "UNUSED_EV"
+  ],
+  "states": [
+    {
+      "name": "RED"
+    },
+    {
+      "name": "STUCK"
+    },
+    {
+      "name": "ORPHAN"
+    },
+    {
+      "name": "2FAST"
+    }
+  ],
+  "transitions": [
+    {
+      "id": "T1",
+      "from": "RED",
+      "event": "GO",
+      "to": "STUCK",
+      "actions": []
+    },
+    {
+      "id": "T2",
+      "from": "RED",
+      "event": "GO",
+      "to": "STUCK",
+      "actions": []
+    },
+    {
+      "id": "T3",
+      "from": "RED",
+      "after_ms": 3000,
+      "to": "GHOST",
+      "actions": []
+    },
+    {
+      "id": "T4",
+      "from": "RED",
+      "after_ms": 0,
+      "to": "STUCK",
+      "actions": []
+    },
+    {
+      "id": "T5",
+      "from": "RED",
+      "event": "HURRY",
+      "to": "2FAST",
+      "actions": []
+    },
+    {
+      "id": "T6",
+      "from": "2FAST",
+      "event": "HURRY",
+      "to": "RED",
+      "actions": []
+    },
+    {
+      "id": "T7",
+      "from": "ORPHAN",
+      "event": "GO",
+      "to": "RED",
+      "actions": []
+    }
+  ]
+}

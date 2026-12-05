@@ -1,0 +1,8 @@
+tick 20000
+expect A
+event E
+expect B
+event E
+tick 3
+event E
+event E

@@ -1,0 +1,16 @@
+stateDiagram-v2
+    [*] --> IDLE
+    IDLE --> RUN : GO [armed]
+    IDLE --> RUN : GO [!armed]
+    RUN --> DONE : STOP
+    RUN --> IDLE : STOP [armed]
+    DONE --> IDLE : GO
+    note right of IDLE
+        T3: GO [spare] / beep
+    end note
+    note right of RUN
+        T6: GO
+    end note
+    DONE --> [*]
+    classDef unreachable stroke-dasharray: 5 5
+    class LOST unreachable

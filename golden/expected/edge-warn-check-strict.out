@@ -1,0 +1,9 @@
+SMT007 warning  transitions T1 and T3: same trigger from IDLE, guards can overlap
+SMT007 warning  transitions T2 and T3: same trigger from IDLE, guards can overlap
+SMT007 warning  transitions T4 and T5: same trigger from RUN, guards can overlap
+SMT010 warning  state LOST: no path from initial state IDLE
+SMT011 warning  state LOST: no outgoing external transition
+SMT012 warning  state DONE: final state has outgoing transitions
+SMT013 warning  event NEVER is declared but no transition uses it
+SMT014 info     state LOST: no final state can be reached
+errors 0  warnings 7  info 1

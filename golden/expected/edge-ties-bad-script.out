@@ -1,0 +1,22 @@
+SMT007 warning  transitions A1 and A2: same trigger from S, guards can overlap
+SMT012 warning  state Q: final state has outgoing transitions
+check: errors 0  warnings 2  info 0
+SIM004 error    line 7: bad line: set go maybe
+SIM004 error    line 8: bad line: event
+SIM004 error    line 9: bad line: tick -5
+SIM004 error    line 10: bad line: tick 1.5
+SIM003 error    line 11: unknown event BOGUS
+SIM003 error    line 12: unknown variable nothing
+SIM003 error    line 13: unknown state NOWHERE
+t=     0  S  (initial)
+t=   100  S -> Q              A2  after 100 ms
+t=   100  Q  (ignored)  NEXT
+t=   105  Q -> ISLAND         A8  after 5 ms
+t=   107  ISLAND  (ignored)  PING
+SIM002 info     line 5: event NEXT ignored in state Q
+SIM002 info     line 14: event PING ignored in state ISLAND
+expect: 1/1 pass
+states 3/4 75.0%
+transitions 2/9 22.2%
+never fired: A1, A3, A4, A5, A6, A7, A9
+never visited: P

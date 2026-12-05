@@ -1,0 +1,336 @@
+[
+ {
+  "name": "clean-check",
+  "args": [
+   "check",
+   "inputs/crossing.json"
+  ],
+  "exit": 0
+ },
+ {
+  "name": "clean-check-json",
+  "args": [
+   "check",
+   "inputs/crossing.json",
+   "--format",
+   "json"
+  ],
+  "exit": 0
+ },
+ {
+  "name": "clean-simulate",
+  "args": [
+   "simulate",
+   "inputs/crossing.json",
+   "inputs/crossing.script"
+  ],
+  "exit": 0
+ },
+ {
+  "name": "clean-simulate-json",
+  "args": [
+   "simulate",
+   "inputs/crossing.json",
+   "inputs/crossing.script",
+   "--format",
+   "json"
+  ],
+  "exit": 0
+ },
+ {
+  "name": "clean-mermaid",
+  "args": [
+   "mermaid",
+   "inputs/crossing.json"
+  ],
+  "exit": 0
+ },
+ {
+  "name": "clean-arduino",
+  "args": [
+   "arduino",
+   "inputs/crossing.json"
+  ],
+  "exit": 0
+ },
+ {
+  "name": "clean-arduino-no-serial",
+  "args": [
+   "arduino",
+   "inputs/crossing.json",
+   "--no-serial"
+  ],
+  "exit": 0
+ },
+ {
+  "name": "clean-simulate-min-coverage",
+  "args": [
+   "simulate",
+   "inputs/crossing.json",
+   "inputs/crossing.script",
+   "--min-coverage",
+   "90"
+  ],
+  "exit": 1
+ },
+ {
+  "name": "defects-check",
+  "args": [
+   "check",
+   "inputs/bad_machine.json"
+  ],
+  "exit": 1
+ },
+ {
+  "name": "defects-check-json",
+  "args": [
+   "check",
+   "inputs/bad_machine.json",
+   "--format",
+   "json"
+  ],
+  "exit": 1
+ },
+ {
+  "name": "defects-mermaid-refused",
+  "args": [
+   "mermaid",
+   "inputs/bad_machine.json"
+  ],
+  "exit": 1
+ },
+ {
+  "name": "defects-arduino-refused",
+  "args": [
+   "arduino",
+   "inputs/bad_machine.json"
+  ],
+  "exit": 1
+ },
+ {
+  "name": "defects-simulate-refused",
+  "args": [
+   "simulate",
+   "inputs/bad_machine.json",
+   "inputs/crossing.script"
+  ],
+  "exit": 1
+ },
+ {
+  "name": "defects-simulate-refused-json",
+  "args": [
+   "simulate",
+   "inputs/bad_machine.json",
+   "inputs/crossing.script",
+   "--format",
+   "json"
+  ],
+  "exit": 1
+ },
+ {
+  "name": "defects-bad-script",
+  "args": [
+   "simulate",
+   "inputs/crossing.json",
+   "inputs/bad.script"
+  ],
+  "exit": 1
+ },
+ {
+  "name": "defects-bad-script-json",
+  "args": [
+   "simulate",
+   "inputs/crossing.json",
+   "inputs/bad.script",
+   "--format",
+   "json"
+  ],
+  "exit": 1
+ },
+ {
+  "name": "edge-warn-check",
+  "args": [
+   "check",
+   "inputs/warn.json"
+  ],
+  "exit": 0
+ },
+ {
+  "name": "edge-warn-check-strict",
+  "args": [
+   "check",
+   "inputs/warn.json",
+   "--strict"
+  ],
+  "exit": 1
+ },
+ {
+  "name": "edge-warn-mermaid-marked",
+  "args": [
+   "mermaid",
+   "inputs/warn.json",
+   "--mark-unreachable"
+  ],
+  "exit": 0
+ },
+ {
+  "name": "edge-warn-arduino",
+  "args": [
+   "arduino",
+   "inputs/warn.json"
+  ],
+  "exit": 0
+ },
+ {
+  "name": "edge-dupvar-check",
+  "args": [
+   "check",
+   "inputs/dupvar.json"
+  ],
+  "exit": 1
+ },
+ {
+  "name": "edge-dupvar-check-json",
+  "args": [
+   "check",
+   "inputs/dupvar.json",
+   "--format",
+   "json"
+  ],
+  "exit": 1
+ },
+ {
+  "name": "edge-ties-simulate",
+  "args": [
+   "simulate",
+   "inputs/ties.json",
+   "inputs/ties.script"
+  ],
+  "exit": 1
+ },
+ {
+  "name": "edge-ties-simulate-json",
+  "args": [
+   "simulate",
+   "inputs/ties.json",
+   "inputs/ties.script",
+   "--format",
+   "json"
+  ],
+  "exit": 1
+ },
+ {
+  "name": "edge-ties-strict-events",
+  "args": [
+   "simulate",
+   "inputs/ties.json",
+   "inputs/ties.script",
+   "--strict-events"
+  ],
+  "exit": 1
+ },
+ {
+  "name": "edge-ties-arduino",
+  "args": [
+   "arduino",
+   "inputs/ties.json",
+   "--no-serial"
+  ],
+  "exit": 0
+ },
+ {
+  "name": "edge-ties-bad-script",
+  "args": [
+   "simulate",
+   "inputs/ties.json",
+   "inputs/ties_bad.script"
+  ],
+  "exit": 1
+ },
+ {
+  "name": "edge-empty-script",
+  "args": [
+   "simulate",
+   "inputs/crossing.json",
+   "inputs/empty.script"
+  ],
+  "exit": 0
+ },
+ {
+  "name": "edge-tiny-check",
+  "args": [
+   "check",
+   "inputs/tiny.json"
+  ],
+  "exit": 0
+ },
+ {
+  "name": "edge-tiny-mermaid",
+  "args": [
+   "mermaid",
+   "inputs/tiny.json"
+  ],
+  "exit": 0
+ },
+ {
+  "name": "edge-badtype",
+  "args": [
+   "check",
+   "inputs/badtype.json"
+  ],
+  "exit": 2
+ },
+ {
+  "name": "edge-badvar",
+  "args": [
+   "check",
+   "inputs/badvar.json"
+  ],
+  "exit": 2
+ },
+ {
+  "name": "edge-notobj",
+  "args": [
+   "check",
+   "inputs/notobj.json"
+  ],
+  "exit": 2
+ },
+ {
+  "name": "edge-missing-file",
+  "args": [
+   "check",
+   "inputs/nope.json"
+  ],
+  "exit": 2
+ },
+ {
+  "name": "edge-missing-script",
+  "args": [
+   "simulate",
+   "inputs/crossing.json",
+   "inputs/nope.script"
+  ],
+  "exit": 2
+ },
+ {
+  "name": "edge-ties-final",
+  "args": [
+   "simulate",
+   "inputs/ties.json",
+   "inputs/ties2.script"
+  ],
+  "exit": 1
+ },
+ {
+  "name": "edge-ties-final-min-coverage",
+  "args": [
+   "simulate",
+   "inputs/ties.json",
+   "inputs/ties2.script",
+   "--min-coverage",
+   "60.25"
+  ],
+  "exit": 1
+ }
+]

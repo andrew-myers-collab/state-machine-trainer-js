@@ -1,0 +1,23 @@
+{
+  "name": "ties",
+  "initial": "S",
+  "vars": {"go": false, "flag": true},
+  "events": ["PING", "NEXT"],
+  "states": [
+    {"name": "S", "entry": ["enter_s"], "exit": ["leave_s"]},
+    {"name": "P", "entry": ["clear:flag"]},
+    {"name": "Q", "final": true},
+    {"name": "ISLAND"}
+  ],
+  "transitions": [
+    {"id": "A1", "from": "S", "after_ms": 100, "guard": "go", "to": "P"},
+    {"id": "A2", "from": "S", "after_ms": 100, "to": "Q"},
+    {"id": "A3", "from": "S", "after_ms": 50, "guard": "!flag", "actions": ["set:flag"]},
+    {"id": "A4", "from": "S", "event": "PING", "to": "S", "actions": ["again"]},
+    {"id": "A5", "from": "S", "event": "NEXT", "guard": "!go", "actions": ["set:go"]},
+    {"id": "A6", "from": "P", "after_ms": 10, "to": "S"},
+    {"id": "A7", "from": "P", "event": "PING"},
+    {"id": "A8", "from": "Q", "after_ms": 5, "to": "ISLAND"},
+    {"id": "A9", "from": "ISLAND", "event": "NEXT", "to": "S"}
+  ]
+}

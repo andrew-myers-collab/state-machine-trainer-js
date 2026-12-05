@@ -1,0 +1,204 @@
+{
+  "check": {
+    "findings": [
+      {
+        "id": "SMT007",
+        "severity": "warning",
+        "message": "transitions A1 and A2: same trigger from S, guards can overlap"
+      },
+      {
+        "id": "SMT012",
+        "severity": "warning",
+        "message": "state Q: final state has outgoing transitions"
+      }
+    ],
+    "errors": 0,
+    "warnings": 2,
+    "info": 0
+  },
+  "trace": [
+    {
+      "t": 0,
+      "kind": "initial",
+      "from": null,
+      "to": "S",
+      "id": null,
+      "why": "(initial)"
+    },
+    {
+      "t": 0,
+      "kind": "fire",
+      "from": "S",
+      "to": "S",
+      "id": "A4",
+      "why": "PING",
+      "actions": [
+        "leave_s",
+        "again",
+        "enter_s"
+      ]
+    },
+    {
+      "t": 99,
+      "kind": "internal",
+      "from": "S",
+      "to": "S",
+      "id": "A5",
+      "why": "NEXT",
+      "actions": []
+    },
+    {
+      "t": 99,
+      "kind": "internal",
+      "from": "S",
+      "to": "S",
+      "id": "A5",
+      "why": "NEXT",
+      "actions": []
+    },
+    {
+      "t": 100,
+      "kind": "fire",
+      "from": "S",
+      "to": "P",
+      "id": "A1",
+      "why": "after 100 ms",
+      "actions": [
+        "leave_s"
+      ]
+    },
+    {
+      "t": 110,
+      "kind": "fire",
+      "from": "P",
+      "to": "S",
+      "id": "A6",
+      "why": "after 10 ms",
+      "actions": [
+        "enter_s"
+      ]
+    },
+    {
+      "t": 160,
+      "kind": "internal",
+      "from": "S",
+      "to": "S",
+      "id": "A3",
+      "why": "after 50 ms",
+      "actions": []
+    },
+    {
+      "t": 209,
+      "kind": "fire",
+      "from": "S",
+      "to": "S",
+      "id": "A4",
+      "why": "PING",
+      "actions": [
+        "leave_s",
+        "again",
+        "enter_s"
+      ]
+    },
+    {
+      "t": 209,
+      "kind": "ignored",
+      "from": "S",
+      "to": null,
+      "id": null,
+      "why": "NEXT"
+    },
+    {
+      "t": 259,
+      "kind": "internal",
+      "from": "S",
+      "to": "S",
+      "id": "A3",
+      "why": "after 50 ms",
+      "actions": []
+    },
+    {
+      "t": 309,
+      "kind": "fire",
+      "from": "S",
+      "to": "P",
+      "id": "A1",
+      "why": "after 100 ms",
+      "actions": [
+        "leave_s"
+      ]
+    },
+    {
+      "t": 319,
+      "kind": "fire",
+      "from": "P",
+      "to": "S",
+      "id": "A6",
+      "why": "after 10 ms",
+      "actions": [
+        "enter_s"
+      ]
+    },
+    {
+      "t": 319,
+      "kind": "fire",
+      "from": "S",
+      "to": "S",
+      "id": "A4",
+      "why": "PING",
+      "actions": [
+        "leave_s",
+        "again",
+        "enter_s"
+      ]
+    }
+  ],
+  "script_findings": [
+    {
+      "id": "SIM001",
+      "severity": "error",
+      "message": "line 13: expect P, actual S"
+    },
+    {
+      "id": "SIM002",
+      "severity": "info",
+      "message": "line 15: event NEXT ignored in state S"
+    },
+    {
+      "id": "SIM001",
+      "severity": "error",
+      "message": "line 20: expect Q, actual S"
+    },
+    {
+      "id": "SIM001",
+      "severity": "error",
+      "message": "line 23: expect ISLAND, actual S"
+    }
+  ],
+  "expect": {
+    "passed": 2,
+    "total": 5
+  },
+  "coverage": {
+    "states_visited": 2,
+    "states_total": 4,
+    "states_pct": "50.0",
+    "transitions_fired": 5,
+    "transitions_total": 9,
+    "transitions_pct": "55.6",
+    "never_visited": [
+      "Q",
+      "ISLAND"
+    ],
+    "never_fired": [
+      "A2",
+      "A7",
+      "A8",
+      "A9"
+    ]
+  },
+  "end_state": "S",
+  "end_time": 324,
+  "coverage_below_min": [],
+  "ok": false
+}

@@ -1,0 +1,18 @@
+# Normal cycle with one pedestrian request, then a fault and a reset.
+expect RED
+tick 4000
+expect GREEN
+tick 1000
+event PED_BUTTON
+tick 4000
+expect YELLOW
+tick 2000
+expect RED
+tick 4000
+expect WALK
+tick 6000
+expect RED
+event FAULT
+expect FAULT_FLASH
+event RESET
+expect RED

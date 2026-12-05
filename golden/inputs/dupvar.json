@@ -1,0 +1,19 @@
+{
+  "name": "loop",
+  "initial": "A",
+  "vars": {"v": false, "v": true, "w": false},
+  "events": ["E", "E"],
+  "states": [
+    {"name": "A"},
+    {"name": "A"},
+    {"name": "int"},
+    {"name": "it's"}
+  ],
+  "transitions": [
+    {"id": "T1", "from": "A", "after_ms": 3000.0, "to": "int"},
+    {"id": "T1", "from": "A", "after_ms": true, "to": "int"},
+    {"id": "X", "from": "A", "after_ms": "5", "to": "int"},
+    {"id": "Y", "from": "A", "event": "E", "after_ms": 5, "to": "int", "guard": "nope", "actions": ["set:zzz", "do-it"]},
+    {"id": "Z", "from": "A", "to": "A"}
+  ]
+}

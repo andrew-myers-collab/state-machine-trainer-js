@@ -1,0 +1,107 @@
+{
+  "findings": [
+    {
+      "id": "SMT004",
+      "severity": "error",
+      "message": "transition Y: guard variable nope is not declared"
+    },
+    {
+      "id": "SMT004",
+      "severity": "error",
+      "message": "transition Y: action set:zzz names an undeclared variable"
+    },
+    {
+      "id": "SMT005",
+      "severity": "error",
+      "message": "duplicate state A"
+    },
+    {
+      "id": "SMT005",
+      "severity": "error",
+      "message": "duplicate event E"
+    },
+    {
+      "id": "SMT005",
+      "severity": "error",
+      "message": "duplicate variable v"
+    },
+    {
+      "id": "SMT005",
+      "severity": "error",
+      "message": "duplicate transition id T1"
+    },
+    {
+      "id": "SMT010",
+      "severity": "warning",
+      "message": "state it's: no path from initial state A"
+    },
+    {
+      "id": "SMT011",
+      "severity": "warning",
+      "message": "state int: no outgoing external transition"
+    },
+    {
+      "id": "SMT011",
+      "severity": "warning",
+      "message": "state it's: no outgoing external transition"
+    },
+    {
+      "id": "SMT013",
+      "severity": "warning",
+      "message": "variable v is declared but nothing uses it"
+    },
+    {
+      "id": "SMT013",
+      "severity": "warning",
+      "message": "variable w is declared but nothing uses it"
+    },
+    {
+      "id": "SMT015",
+      "severity": "error",
+      "message": "transition T1: after_ms must be an integer above 0"
+    },
+    {
+      "id": "SMT015",
+      "severity": "error",
+      "message": "transition T1: after_ms must be an integer above 0"
+    },
+    {
+      "id": "SMT015",
+      "severity": "error",
+      "message": "transition X: after_ms must be an integer above 0"
+    },
+    {
+      "id": "SMT015",
+      "severity": "error",
+      "message": "transition Y: needs exactly one of event and after_ms"
+    },
+    {
+      "id": "SMT015",
+      "severity": "error",
+      "message": "transition Z: needs exactly one of event and after_ms"
+    },
+    {
+      "id": "SMT016",
+      "severity": "error",
+      "message": "machine name loop is a reserved word"
+    },
+    {
+      "id": "SMT016",
+      "severity": "error",
+      "message": "state name int is a reserved word"
+    },
+    {
+      "id": "SMT016",
+      "severity": "error",
+      "message": "state name \"it's\" does not match the identifier pattern"
+    },
+    {
+      "id": "SMT016",
+      "severity": "error",
+      "message": "action name 'do-it' does not match the identifier pattern"
+    }
+  ],
+  "errors": 15,
+  "warnings": 5,
+  "info": 0
+}

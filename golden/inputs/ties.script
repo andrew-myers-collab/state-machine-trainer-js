@@ -1,0 +1,23 @@
+# ties, self transition, guards flipped by actions, ignored events
+tick 0
+event PING
+tick 99
+event NEXT
+set go false
+event NEXT
+tick 49
+tick 1
+expect S
+set go true
+tick 60
+expect P
+event PING
+event NEXT
+tick 10
+expect S
+set flag false
+tick 100
+expect Q
+event PING
+tick 5
+expect ISLAND   # trailing comment

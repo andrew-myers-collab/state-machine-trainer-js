@@ -1,0 +1,21 @@
+SMT004 error    transition Y: guard variable nope is not declared
+SMT004 error    transition Y: action set:zzz names an undeclared variable
+SMT005 error    duplicate state A
+SMT005 error    duplicate event E
+SMT005 error    duplicate variable v
+SMT005 error    duplicate transition id T1
+SMT010 warning  state it's: no path from initial state A
+SMT011 warning  state int: no outgoing external transition
+SMT011 warning  state it's: no outgoing external transition
+SMT013 warning  variable v is declared but nothing uses it
+SMT013 warning  variable w is declared but nothing uses it
+SMT015 error    transition T1: after_ms must be an integer above 0
+SMT015 error    transition T1: after_ms must be an integer above 0
+SMT015 error    transition X: after_ms must be an integer above 0
+SMT015 error    transition Y: needs exactly one of event and after_ms
+SMT015 error    transition Z: needs exactly one of event and after_ms
+SMT016 error    machine name loop is a reserved word
+SMT016 error    state name int is a reserved word
+SMT016 error    state name "it's" does not match the identifier pattern
+SMT016 error    action name 'do-it' does not match the identifier pattern
+errors 15  warnings 5  info 0

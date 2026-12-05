@@ -1,0 +1,12 @@
+{
+  "name": "firecap",
+  "initial": "A",
+  "vars": {},
+  "events": ["E"],
+  "states": [{"name": "A"}, {"name": "B"}],
+  "transitions": [
+    {"id": "T1", "from": "A", "after_ms": 1, "actions": ["spin"]},
+    {"id": "T2", "from": "A", "event": "E", "to": "B"},
+    {"id": "T3", "from": "B", "event": "E", "to": "A"}
+  ]
+}

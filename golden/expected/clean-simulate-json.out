@@ -1,0 +1,133 @@
+{
+  "check": {
+    "findings": [],
+    "errors": 0,
+    "warnings": 0,
+    "info": 0
+  },
+  "trace": [
+    {
+      "t": 0,
+      "kind": "initial",
+      "from": null,
+      "to": "RED",
+      "id": null,
+      "why": "(initial)"
+    },
+    {
+      "t": 4000,
+      "kind": "fire",
+      "from": "RED",
+      "to": "GREEN",
+      "id": "T1",
+      "why": "after 4000 ms",
+      "actions": [
+        "lamp_green"
+      ]
+    },
+    {
+      "t": 5000,
+      "kind": "internal",
+      "from": "GREEN",
+      "to": "GREEN",
+      "id": "T6",
+      "why": "PED_BUTTON",
+      "actions": []
+    },
+    {
+      "t": 9000,
+      "kind": "fire",
+      "from": "GREEN",
+      "to": "YELLOW",
+      "id": "T5",
+      "why": "after 5000 ms",
+      "actions": [
+        "lamp_yellow"
+      ]
+    },
+    {
+      "t": 11000,
+      "kind": "fire",
+      "from": "YELLOW",
+      "to": "RED",
+      "id": "T8",
+      "why": "after 2000 ms",
+      "actions": [
+        "lamp_red"
+      ]
+    },
+    {
+      "t": 15000,
+      "kind": "fire",
+      "from": "RED",
+      "to": "WALK",
+      "id": "T2",
+      "why": "after 4000 ms",
+      "actions": [
+        "lamp_walk"
+      ]
+    },
+    {
+      "t": 21000,
+      "kind": "fire",
+      "from": "WALK",
+      "to": "RED",
+      "id": "T11",
+      "why": "after 6000 ms",
+      "actions": [
+        "lamp_red"
+      ]
+    },
+    {
+      "t": 21000,
+      "kind": "fire",
+      "from": "RED",
+      "to": "FAULT_FLASH",
+      "id": "T4",
+      "why": "FAULT",
+      "actions": [
+        "lamp_flash"
+      ]
+    },
+    {
+      "t": 21000,
+      "kind": "fire",
+      "from": "FAULT_FLASH",
+      "to": "RED",
+      "id": "T13",
+      "why": "RESET",
+      "actions": [
+        "lamp_flash_stop",
+        "lamp_red"
+      ]
+    }
+  ],
+  "script_findings": [],
+  "expect": {
+    "passed": 8,
+    "total": 8
+  },
+  "coverage": {
+    "states_visited": 5,
+    "states_total": 6,
+    "states_pct": "83.3",
+    "transitions_fired": 8,
+    "transitions_total": 14,
+    "transitions_pct": "57.1",
+    "never_visited": [
+      "OFF"
+    ],
+    "never_fired": [
+      "T3",
+      "T7",
+      "T9",
+      "T10",
+      "T12",
+      "T14"
+    ]
+  },
+  "end_state": "RED",
+  "end_time": 21000,
+  "coverage_below_min": [],
+  "ok": true
+}

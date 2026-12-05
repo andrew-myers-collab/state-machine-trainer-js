@@ -1,0 +1,14 @@
+expect S
+tick 100
+
+set go true
+event NEXT   
+  tick   7  
+set go maybe
+event
+tick -5
+tick 1.5
+event BOGUS
+set nothing true
+expect NOWHERE
+event PING

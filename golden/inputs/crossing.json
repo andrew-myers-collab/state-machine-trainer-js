@@ -1,0 +1,163 @@
+{
+  "name": "demo_crossing",
+  "initial": "RED",
+  "vars": {
+    "ped_waiting": false
+  },
+  "events": [
+    "PED_BUTTON",
+    "FAULT",
+    "RESET",
+    "POWER_OFF"
+  ],
+  "states": [
+    {
+      "name": "RED",
+      "entry": [
+        "lamp_red"
+      ],
+      "exit": []
+    },
+    {
+      "name": "GREEN",
+      "entry": [
+        "lamp_green"
+      ],
+      "exit": []
+    },
+    {
+      "name": "YELLOW",
+      "entry": [
+        "lamp_yellow"
+      ],
+      "exit": []
+    },
+    {
+      "name": "WALK",
+      "entry": [
+        "lamp_walk"
+      ],
+      "exit": []
+    },
+    {
+      "name": "FAULT_FLASH",
+      "entry": [
+        "lamp_flash"
+      ],
+      "exit": [
+        "lamp_flash_stop"
+      ]
+    },
+    {
+      "name": "OFF",
+      "final": true
+    }
+  ],
+  "transitions": [
+    {
+      "id": "T1",
+      "from": "RED",
+      "after_ms": 4000,
+      "guard": "!ped_waiting",
+      "to": "GREEN",
+      "actions": []
+    },
+    {
+      "id": "T2",
+      "from": "RED",
+      "after_ms": 4000,
+      "guard": "ped_waiting",
+      "to": "WALK",
+      "actions": [
+        "clear:ped_waiting"
+      ]
+    },
+    {
+      "id": "T3",
+      "from": "RED",
+      "event": "PED_BUTTON",
+      "actions": [
+        "set:ped_waiting"
+      ]
+    },
+    {
+      "id": "T4",
+      "from": "RED",
+      "event": "FAULT",
+      "to": "FAULT_FLASH",
+      "actions": []
+    },
+    {
+      "id": "T5",
+      "from": "GREEN",
+      "after_ms": 5000,
+      "to": "YELLOW",
+      "actions": []
+    },
+    {
+      "id": "T6",
+      "from": "GREEN",
+      "event": "PED_BUTTON",
+      "actions": [
+        "set:ped_waiting"
+      ]
+    },
+    {
+      "id": "T7",
+      "from": "GREEN",
+      "event": "FAULT",
+      "to": "FAULT_FLASH",
+      "actions": []
+    },
+    {
+      "id": "T8",
+      "from": "YELLOW",
+      "after_ms": 2000,
+      "to": "RED",
+      "actions": []
+    },
+    {
+      "id": "T9",
+      "from": "YELLOW",
+      "event": "PED_BUTTON",
+      "actions": [
+        "set:ped_waiting"
+      ]
+    },
+    {
+      "id": "T10",
+      "from": "YELLOW",
+      "event": "FAULT",
+      "to": "FAULT_FLASH",
+      "actions": []
+    },
+    {
+      "id": "T11",
+      "from": "WALK",
+      "after_ms": 6000,
+      "to": "RED",
+      "actions": []
+    },
+    {
+      "id": "T12",
+      "from": "WALK",
+      "event": "FAULT",
+      "to": "FAULT_FLASH",
+      "actions": []
+    },
+    {
+      "id": "T13",
+      "from": "FAULT_FLASH",
+      "event": "RESET",
+      "to": "RED",
+      "actions": []
+    },
+    {
+      "id": "T14",
+      "from": "FAULT_FLASH",
+      "event": "POWER_OFF",
+      "to": "OFF",
+      "actions": []
+    }
+  ]
+}

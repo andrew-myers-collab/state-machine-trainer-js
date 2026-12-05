@@ -1,0 +1,83 @@
+{
+  "check": {
+    "findings": [],
+    "errors": 0,
+    "warnings": 0,
+    "info": 0
+  },
+  "trace": [
+    {
+      "t": 0,
+      "kind": "initial",
+      "from": null,
+      "to": "RED",
+      "id": null,
+      "why": "(initial)"
+    },
+    {
+      "t": 4000,
+      "kind": "fire",
+      "from": "RED",
+      "to": "GREEN",
+      "id": "T1",
+      "why": "after 4000 ms",
+      "actions": [
+        "lamp_green"
+      ]
+    }
+  ],
+  "script_findings": [
+    {
+      "id": "SIM003",
+      "severity": "error",
+      "message": "line 5: unknown event NOPE"
+    },
+    {
+      "id": "SIM004",
+      "severity": "error",
+      "message": "line 6: bad line: jump 5"
+    },
+    {
+      "id": "SIM001",
+      "severity": "error",
+      "message": "line 4: expect RED, actual GREEN"
+    }
+  ],
+  "expect": {
+    "passed": 1,
+    "total": 2
+  },
+  "coverage": {
+    "states_visited": 2,
+    "states_total": 6,
+    "states_pct": "33.3",
+    "transitions_fired": 1,
+    "transitions_total": 14,
+    "transitions_pct": "7.1",
+    "never_visited": [
+      "YELLOW",
+      "WALK",
+      "FAULT_FLASH",
+      "OFF"
+    ],
+    "never_fired": [
+      "T2",
+      "T3",
+      "T4",
+      "T5",
+      "T6",
+      "T7",
+      "T8",
+      "T9",
+      "T10",
+      "T11",
+      "T12",
+      "T13",
+      "T14"
+    ]
+  },
+  "end_state": "GREEN",
+  "end_time": 4000,
+  "coverage_below_min": [],
+  "ok": false
+}
